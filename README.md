@@ -1,5 +1,7 @@
 # Android Dev Codex Plugin
 
+[中文说明](README_CN.md)
+
 Android Dev is a Codex plugin for Android development on Windows. It bundles the official Android agent skills and PowerShell helper scripts for installing, verifying, and refreshing the Android CLI.
 
 Official sources:
