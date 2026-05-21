@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate plugin
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate plugin manifest and skills
+        shell: pwsh
+        run: ./scripts/validate-plugin.ps1
+
+      - name: Parse PowerShell scripts
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem -LiteralPath ./scripts -Filter "*.ps1" | ForEach-Object {
+            $errors = $null
+            [System.Management.Automation.PSParser]::Tokenize(
+              (Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8),
+              [ref]$errors
+            ) | Out-Null
+
+            if ($errors.Count -gt 0) {
+              $failed = $true
+              Write-Host "PowerShell parse errors in $($_.Name):"
+              $errors | Format-Table -AutoSize
+            }
+          }
+
+          if ($failed) {
+            exit 1
+          }
