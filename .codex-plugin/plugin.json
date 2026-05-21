@@ -1,0 +1,41 @@
+{
+  "name": "android-dev",
+  "version": "0.1.0",
+  "description": "Codex plugin for Android development with the Android CLI and official Android agent skills.",
+  "author": {
+    "name": "lautung",
+    "email": "",
+    "url": "https://github.com/lautung"
+  },
+  "homepage": "https://developer.android.google.cn/tools/agents",
+  "repository": "https://github.com/lautung/codex-android-dev-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "android",
+    "android-cli",
+    "agent-skills",
+    "mobile",
+    "gradle",
+    "jetpack-compose"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Android Dev",
+    "shortDescription": "Android CLI workflows and official Android agent skills.",
+    "longDescription": "A Codex plugin that bundles official Android agent skills and Windows helper scripts for installing, verifying, and refreshing the Android CLI.",
+    "developerName": "lautung",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "websiteURL": "https://developer.android.google.cn/tools/agents",
+    "defaultPrompt": [
+      "Set up Android CLI for this project.",
+      "Migrate this app to edge-to-edge.",
+      "Create an Android testing strategy."
+    ],
+    "brandColor": "#3DDC84"
+  }
+}

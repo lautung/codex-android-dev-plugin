@@ -1,0 +1,13 @@
+Android Dev Codex Plugin
+
+This plugin bundles Android agent skill snapshots originally published by Google
+at https://github.com/android/skills and documented at:
+
+https://developer.android.google.cn/tools/agents
+https://developer.android.google.cn/tools/agents/android-cli
+https://developer.android.com/tools/agents/android-skills
+
+The wrapper plugin manifest, scripts, and README are maintained by lautung.
+Bundled Android skill content remains attributed to Google and is redistributed
+under the upstream terms documented by the Android skills project and the
+individual skill metadata where present.
